@@ -55,8 +55,9 @@ services:
 Se ejecutó con `docker compose -f docker-compose.registry.yaml up -d`. Compose usa la imagen del registro y ya no necesita el código fuente ni el Dockerfile: cualquier equipo con Docker puede levantar la aplicación con este archivo.
 
 <img width="625" height="76" alt="image" src="https://github.com/user-attachments/assets/6c4e4500-21ab-4158-907e-f309d918c389" />
-
 <img width="625" height="63" alt="image" src="https://github.com/user-attachments/assets/997ebeb3-4dde-4bf0-b185-690c5dd7d3f9" />
+
+-
 
 <img width="244" height="160" alt="image" src="https://github.com/user-attachments/assets/6fc7879d-280d-4b9f-bc11-cf4049c2207b" />
 <img width="244" height="160" alt="image" src="https://github.com/user-attachments/assets/64cddfe5-277d-49dd-bf46-717406dc0a27" />
@@ -68,15 +69,20 @@ Se ejecutó con `docker compose -f docker-compose.registry.yaml up -d`. Compose 
 
 La imagen B comparte con la primera la base de Python y las dependencias. Al publicarla, Docker reportó `Mounted from jasubsastre/friendlyhello` para esas capas: las reutilizó en el registro en lugar de subirlas de nuevo, y solo subió las capas nuevas.
 
-[CAPTURA R6: `docker push` de `friendlyhello-b:0.1.0` y `latest`, con el *digest*]
+<img width="624" height="324" alt="image" src="https://github.com/user-attachments/assets/c0e21c09-4818-44a3-aa82-7d5280eda105" />
 
-[CAPTURA R7: pestaña **Tags** del repositorio `friendlyhello-b` en Docker Hub]
+<img width="624" height="341" alt="image" src="https://github.com/user-attachments/assets/8a80828d-d2f5-4e07-95bc-763901156184" />
 
 El archivo `docker-compose.registry-b.yaml` es igual al anterior, con `image: jasubsastre/friendlyhello-b:0.1.0`. Antes de ejecutarlo se eliminaron las copias locales de la imagen con `docker rmi`, así que Compose tuvo que **descargarla** de Docker Hub (`Image ... Pulled`).
 
-[CAPTURA R8: `up -d` con `Image jasubsastre/friendlyhello-b:0.1.0 Pulled` y `ps` con ambos servicios `healthy`]
 
-[CAPTURA R9: navegador mostrando "Imagen B" y el contador]
+<img width="628" height="112" alt="image" src="https://github.com/user-attachments/assets/fbc5ec07-eeab-4aa8-ac38-90413a14abd5" />
+
+
+
+<img width="269" height="177" alt="image" src="https://github.com/user-attachments/assets/f2cb332d-54c1-4e45-b2ae-1f364093337e" />
+<img width="267" height="165" alt="image" src="https://github.com/user-attachments/assets/cb542049-7a3d-472c-a806-60b43cb684d6" />
+<img width="236" height="156" alt="image" src="https://github.com/user-attachments/assets/74330d05-964a-4169-8f2e-db44dc3892d1" />
 
 ## Notas
 
