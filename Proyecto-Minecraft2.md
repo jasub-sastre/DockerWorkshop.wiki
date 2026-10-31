@@ -13,8 +13,7 @@ Un contenedor no tiene pantalla ni GPU, así que la imagen ejecuta el **modo con
  
 ## Dockerfile multi-stage
  
-> 📋 Confirmar antes de publicar: la línea `HEALTHCHECK` solo debe aparecer si el comando `Select-String -Pattern 'USER|HEALTHCHECK'` sobre el Dockerfile la mostró y la captura M16 muestra `healthy`. Si no, quitar la línea y el apartado "Healthcheck en la imagen".
- 
+
 ```dockerfile
 # syntax=docker/dockerfile:1
  
